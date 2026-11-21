@@ -116,6 +116,7 @@ import {
 } from '../src';
 import type {
     Appearance,
+    CalendarTone,
     ModalDesktop,
     ModalMobile,
     PaletteColor,
@@ -123,6 +124,12 @@ import type {
 } from '../src';
 
 const today = new Date().toISOString().slice(0, 10);
+
+const demoTones: Record<string, CalendarTone> = {
+    '3': 'skipped',
+    '5': 'paused',
+    '7': 'missed',
+};
 
 const sample =
     'data:image/svg+xml;utf8,' +
@@ -951,7 +958,7 @@ function CalendarDemo() {
         <Section
             variant="outlined"
             title="Calendar"
-            description="Month grid to pick a day, in the locale and week start of UiProvider. The title opens the twelve months of the year, with the arrows moving by year. Days before min are disabled, marked days get a tint. Without onChange it only shows: tone marks each day as done, skipped or missed, and onMonth tells which month is on screen, to load it."
+            description="Month grid to pick a day, in the locale and week start of UiProvider. The title opens the twelve months of the year, with the arrows moving by year. Days before min are disabled, marked days get a tint. Without onChange it only shows: tone marks each day as done, skipped, missed or paused, and onMonth tells which month is on screen, to load it."
             meta="value · today · min · marked · onChange · tone · legend · onMonth · dayMenu"
             collapsible
             collapsed
@@ -966,7 +973,12 @@ function CalendarDemo() {
             />
             <Calendar
                 today={today}
-                legend={{ done: 'Done', skipped: 'Skipped', missed: 'Missed' }}
+                legend={{
+                    done: 'Done',
+                    skipped: 'Skipped',
+                    missed: 'Missed',
+                    paused: 'Paused',
+                }}
                 dayMenu={{
                     label: 'Day',
                     items: (day) =>
@@ -984,11 +996,7 @@ function CalendarDemo() {
                 tone={(day) =>
                     day >= today
                         ? undefined
-                        : day.endsWith('3')
-                          ? 'skipped'
-                          : day.endsWith('7')
-                            ? 'missed'
-                            : 'done'
+                        : (demoTones[day.slice(-1)] ?? 'done')
                 }
             />
         </Section>

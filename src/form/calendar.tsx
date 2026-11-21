@@ -19,12 +19,13 @@ const CELLS = 42;
 
 const MONTHS = 12;
 
-export type CalendarTone = 'done' | 'skipped' | 'missed';
+export type CalendarTone = 'done' | 'skipped' | 'missed' | 'paused';
 
 const tones: Record<CalendarTone, string> = {
     done: 'bg-primary font-semibold text-primary-foreground',
     skipped: 'bg-foreground/10 text-foreground-muted line-through',
     missed: 'border border-dashed border-danger text-danger',
+    paused: 'border border-dashed border-foreground-faint text-foreground-muted',
 };
 
 type Props = {
