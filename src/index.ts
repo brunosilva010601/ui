@@ -92,7 +92,7 @@ export {
     useModalValue,
 } from './modal';
 export type { ModalDesktop, ModalMobile } from './modal';
-export { visitReplacesModalEntry } from './modal-history';
+export { useExitOnBack, visitReplacesModalEntry } from './modal-history';
 export { NavItem } from './nav-item';
 export { AppShell, Page, PageBottom, PageFooter } from './page';
 export {

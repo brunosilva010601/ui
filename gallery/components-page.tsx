@@ -109,6 +109,7 @@ import {
     Surface,
     touchClass,
     useCarousel,
+    useExitOnBack,
     useFilePicker,
     useHold,
     useModalValue,
@@ -292,6 +293,7 @@ export function ComponentsPage() {
             </Section>
             <Section title="Utilities" collapsible remember="docs:utilities">
                 <UseHoldDemo />
+                <UseExitOnBackDemo />
                 <UseFilePickerDemo />
             </Section>
         </div>
@@ -2298,6 +2300,30 @@ function UseHoldDemo() {
                 <span className="text-sm text-foreground-muted">
                     Held {count} times
                 </span>
+            </div>
+        </Section>
+    );
+}
+
+function UseExitOnBackDemo() {
+    const [active, setActive] = useState(false);
+
+    useExitOnBack(() => setActive(false), active);
+
+    return (
+        <Section
+            variant="outlined"
+            title="useExitOnBack"
+            description="Puts a mode of the screen, like selecting or reordering, in the same stack as modals: back leaves the mode and stays on the screen."
+            meta="useExitOnBack(exit, active)"
+            collapsible
+            collapsed
+            remember="docs:use-exit-on-back"
+        >
+            <div>
+                <Button variant="outline" onClick={() => setActive(!active)}>
+                    {active ? 'Selecting: go back to leave' : 'Start selecting'}
+                </Button>
             </div>
         </Section>
     );

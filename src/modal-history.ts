@@ -179,6 +179,10 @@ export function useCloseOnBack(
     return () => own.current !== null && openModals.at(-1) === own.current;
 }
 
+export function useExitOnBack(exit: () => void, active: boolean): void {
+    useCloseOnBack(exit, active);
+}
+
 export function keepUnlessOnTop(onTop: () => boolean) {
     return (event: Event) => {
         if (!onTop()) {
