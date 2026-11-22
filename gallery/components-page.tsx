@@ -2780,7 +2780,7 @@ function ColumnsDemo() {
         <Section
             variant="outlined"
             title="Columns"
-            description="A main column and a side column on very wide screens, one after the other below that. The side column sticks while it fits the screen."
+            description="A main column and a side column on computers when both fit, one after the other otherwise. The side column is narrower on smaller computers and sticks while it fits the screen."
             meta="Columns · empty · MainColumn · SideColumn"
             collapsible
             collapsed

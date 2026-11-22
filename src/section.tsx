@@ -114,7 +114,7 @@ export function Section(props: SectionProps) {
         'transition-colors hover:bg-surface-hover focus-visible:outline-2 active:bg-surface-hover',
         isOutlined
             ? 'inset-0 rounded-t-[inherit]'
-            : '-inset-y-2 max-xl:-inset-x-(--gutter) xl:-inset-x-2',
+            : '-inset-y-2 max-lg:-inset-x-(--gutter) lg:-inset-x-2',
     );
     const text = (
         <SectionText

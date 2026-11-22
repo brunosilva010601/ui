@@ -12,20 +12,23 @@ type ColumnsProps = Props & {
 
 export function Columns(props: ColumnsProps) {
     return (
-        <div
-            className={cn(
-                'flex flex-col gap-5',
-                !props.empty && 'xl:flex-row xl:items-start xl:gap-8',
-            )}
-        >
-            {props.children}
+        <div className="@container">
+            <div
+                className={cn(
+                    'flex flex-col gap-5',
+                    !props.empty &&
+                        'lg:@min-[704px]:flex-row lg:@min-[704px]:items-start lg:@min-[704px]:gap-6 xl:@min-[704px]:gap-8',
+                )}
+            >
+                {props.children}
+            </div>
         </div>
     );
 }
 
 export function MainColumn(props: Props) {
     return (
-        <div className="contents xl:flex xl:min-w-0 xl:flex-1 xl:flex-col xl:gap-5">
+        <div className="contents lg:@min-[704px]:flex lg:@min-[704px]:min-w-0 lg:@min-[704px]:flex-1 lg:@min-[704px]:flex-col lg:@min-[704px]:gap-5">
             {props.children}
         </div>
     );
@@ -73,8 +76,8 @@ export function SideColumn(props: SideColumnProps) {
         <div
             ref={ref}
             className={cn(
-                'contents xl:top-(--page-top) xl:flex xl:w-full xl:max-w-sm xl:shrink-0 xl:flex-col xl:gap-5',
-                fits && 'xl:sticky',
+                'contents lg:@min-[704px]:top-(--page-top) lg:@min-[704px]:flex lg:@min-[704px]:w-full lg:@min-[704px]:max-w-[288px] lg:@min-[704px]:shrink-0 lg:@min-[704px]:flex-col lg:@min-[704px]:gap-5 xl:@min-[704px]:max-w-sm',
+                fits && 'lg:@min-[704px]:sticky',
             )}
         >
             {props.children}

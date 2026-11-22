@@ -166,30 +166,40 @@ type ListProps = {
     children: ReactNode;
 };
 
+const columnsClass =
+    'grid grid-cols-1 gap-px bg-border after:hidden after:bg-[var(--row-surface,var(--color-surface))] lg:@min-[512px]:grid-cols-2 lg:@min-[512px]:has-[>li:last-child:nth-child(odd)]:after:block';
+
 function keepOrder() {}
 
 export function List(props: ListProps) {
     const variant = props.variant ?? 'divided';
     const sortable = useSortable({ onReorder: props.onReorder ?? keepOrder });
+    const list = (
+        <ul
+            ref={props.onReorder ? sortable : undefined}
+            data-sort-list={props.sortList}
+            className={cn(
+                props.bleed &&
+                    '-mx-(--row-inset) [--row-inset:var(--bleed,var(--spacing-3))]',
+                props.columns
+                    ? columnsClass
+                    : props.horizontal
+                      ? 'flex divide-x divide-border *:flex-1'
+                      : variants[variant],
+            )}
+        >
+            {props.children}
+        </ul>
+    );
 
     return (
         <VariantContext value={variant}>
             <SortProvider organizing={props.organizing}>
-                <ul
-                    ref={props.onReorder ? sortable : undefined}
-                    data-sort-list={props.sortList}
-                    className={cn(
-                        props.bleed &&
-                            '-mx-(--row-inset) [--row-inset:var(--bleed,var(--spacing-3))]',
-                        props.columns
-                            ? 'grid grid-cols-1 gap-px bg-border lg:grid-cols-2 lg:[&>li:last-child:nth-child(odd)]:col-span-2'
-                            : props.horizontal
-                              ? 'flex divide-x divide-border *:flex-1'
-                              : variants[variant],
-                    )}
-                >
-                    {props.children}
-                </ul>
+                {props.columns ? (
+                    <div className="@container">{list}</div>
+                ) : (
+                    list
+                )}
             </SortProvider>
         </VariantContext>
     );
