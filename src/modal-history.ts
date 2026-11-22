@@ -45,8 +45,29 @@ const backHistory: {
     depth: number;
     skipNext: boolean;
     url: string;
+    below: string[];
     latest: unknown;
-} = { depth: 0, skipNext: false, url: '', latest: null };
+} = { depth: 0, skipNext: false, url: '', below: [], latest: null };
+
+function pushLayer() {
+    if (!backHistory.depth) {
+        backHistory.url = window.location.href;
+    }
+
+    backHistory.below[backHistory.depth] = window.location.href;
+    pushEntry(window.history.state, '');
+    backHistory.depth++;
+}
+
+function leaveScreen() {
+    backHistory.depth = 0;
+    [...openModals].reverse().forEach((close) => close());
+    window.setTimeout(() => {
+        while (backHistory.depth < openModals.length) {
+            pushLayer();
+        }
+    });
+}
 
 function closeOnBack(event: PopStateEvent) {
     if (backHistory.skipNext) {
@@ -61,14 +82,19 @@ function closeOnBack(event: PopStateEvent) {
         return;
     }
 
+    if (window.location.href !== backHistory.below[backHistory.depth - 1]) {
+        leaveScreen();
+
+        return;
+    }
+
     event.stopImmediatePropagation();
     backHistory.depth--;
     const top = openModals[openModals.length - 1];
     top();
     window.setTimeout(() => {
         if (openModals.includes(top)) {
-            pushEntry(window.history.state, '');
-            backHistory.depth++;
+            pushLayer();
         }
     });
 }
@@ -148,12 +174,7 @@ export function useCloseOnBack(
         openModals.push(run);
         own.current = run;
 
-        if (!backHistory.depth) {
-            backHistory.url = window.location.href;
-        }
-
-        pushEntry(window.history.state, '');
-        backHistory.depth++;
+        pushLayer();
 
         return () => {
             own.current = null;
