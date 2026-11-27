@@ -1,8 +1,10 @@
 import { TableKit } from '@tiptap/extension-table';
 import { TaskList } from '@tiptap/extension-list';
 import { Placeholder } from '@tiptap/extensions';
+import { Node, Slice } from '@tiptap/pm/model';
 import type { ResolvedPos } from '@tiptap/pm/model';
 import { TextSelection } from '@tiptap/pm/state';
+import type { EditorView } from '@tiptap/pm/view';
 import { EditorContent, Extension, useEditor } from '@tiptap/react';
 import type { Editor } from '@tiptap/react';
 import { StarterKit } from '@tiptap/starter-kit';
@@ -253,6 +255,33 @@ function openLink(event: MouseEvent): boolean {
     return true;
 }
 
+const MARKDOWN = /^(#{1,3} |[-*+] |\d+[.)] |> |```)|\*\*\S|\]\(/m;
+
+const RICH_HTML = /<(h[1-6]|ul|ol|li|table|blockquote|strong|b|em|i|a)[\s>]/i;
+
+function pasteMarkdown(view: EditorView, event: ClipboardEvent): boolean {
+    const text = event.clipboardData?.getData('text/plain') ?? '';
+    const html = event.clipboardData?.getData('text/html') ?? '';
+
+    if (
+        !MARKDOWN.test(text) ||
+        RICH_HTML.test(html) ||
+        view.state.selection.$from.parent.type.spec.code
+    ) {
+        return false;
+    }
+
+    const doc = Node.fromJSON(view.state.schema, markdownToDoc(text));
+
+    view.dispatch(
+        view.state.tr
+            .replaceSelection(new Slice(doc.content, 0, 0))
+            .scrollIntoView(),
+    );
+
+    return true;
+}
+
 export default function MarkdownEditorView(props: MarkdownEditorProps) {
     const emitted = useRef(props.value);
     const toggle = useRef(props.onToggle);
@@ -316,6 +345,7 @@ export default function MarkdownEditorView(props: MarkdownEditorProps) {
                 role: 'textbox',
                 spellcheck: String(!window.matchMedia(COARSE).matches),
             },
+            handlePaste: (view, event) => pasteMarkdown(view, event),
             handleDOMEvents: {
                 mousedown: (_, event) => openLink(event),
                 click: (_, event) => openLink(event),
